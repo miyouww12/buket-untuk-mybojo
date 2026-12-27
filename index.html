@@ -1,0 +1,51 @@
+<!doctype html><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Buket Bunga</title>
+<style>body{margin:0;background:#000;overflow:hidden}canvas{width:100vw;height:100vh;height:100dvh;touch-action:none}</style>
+<canvas id=c></canvas>
+<script>
+const c=document.getElementById('c'),gl=c.getContext('webgl');
+const vs=`attribute vec3 p,col;attribute float k;uniform float t,a,asp,dpr,zoom;varying vec3 v;
+void main(){vec3 q=p;
+ if(k>.5){float f=sin(t*11.+k*2.)*.9,x=abs(p.x);q=vec3(sign(p.x)*x*cos(f),x*sin(f),p.z);
+  float o=t*.55+k*3.14;q+=vec3(cos(o)*1.75,1.05+.45*sin(o*1.7+k),sin(o)*1.75);}
+ float seed=fract(sin(dot(p,vec3(12.9,78.2,37.7)))*43758.5);
+ float g=smoothstep(0.,1.,clamp((t-seed*1.6-(p.y+2.)*.55)/1.8,0.,1.));
+ float ang=seed*40.+t;
+ vec3 from=vec3(cos(ang)*(1.+seed*2.),-2.4+seed,sin(ang)*(1.+seed*2.));
+ q=mix(from,q,g);
+ float cs=cos(a),sn=sin(a);q=vec3(cs*q.x+sn*q.z,q.y,cs*q.z-sn*q.x);
+ float cx=cos(.38),sx=sin(.38);q=vec3(q.x,cx*q.y-sx*q.z,sx*q.y+cx*q.z);
+ float d=7.-q.z,f=2.9*zoom*min(1.,asp*1.25);
+ gl_Position=vec4(q.x*f/asp,q.y*f,-q.z*.2*d,d);
+ gl_PointSize=dpr*13.*zoom/d*(g<1.?.7:1.);
+ v=col*(.82+.22*clamp(q.z,-1.,1.));}`;
+const fs=`precision mediump float;varying vec3 v;void main(){
+ if(length(gl_PointCoord-.5)>.5)discard;gl_FragColor=vec4(v,1.);}`;
+const pr=gl.createProgram();
+for(const[type,src]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+ const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(pr,s);}
+gl.linkProgram(pr);gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,1);
+const U=n=>gl.getUniformLocation(pr,n);
+let angle=0,zoom=1,drag=null,last=0,start=0;
+c.onpointerdown=e=>{drag=e.clientX;c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(drag!==null){angle+=(e.clientX-drag)*.01;drag=e.clientX}};
+c.onpointerup=c.onpointercancel=()=>drag=null;
+c.onwheel=e=>zoom=Math.min(2.5,Math.max(.6,zoom-e.deltaY*.001));
+c.ondblclick=()=>start=0;
+fetch('points.bin').then(r=>r.arrayBuffer()).then(data=>{
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+ for(const[n,size,off]of[['p',3,0],['col',3,12],['k',1,24]]){
+  const l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,28,off);}
+ const count=data.byteLength/28;
+ requestAnimationFrame(function draw(ms){
+  const now=ms/1000;start=start||now;
+  if(drag===null)angle+=Math.min(now-last,.05)*.35;last=now;
+  const dpr=Math.min(devicePixelRatio,2),w=c.clientWidth*dpr|0,h=c.clientHeight*dpr|0;
+  if(c.width!=w||c.height!=h){c.width=w;c.height=h;gl.viewport(0,0,w,h);}
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(U('t'),now-start);gl.uniform1f(U('a'),angle);gl.uniform1f(U('asp'),w/h);
+  gl.uniform1f(U('dpr'),h/800);gl.uniform1f(U('zoom'),zoom);
+  gl.drawArrays(gl.POINTS,0,count);requestAnimationFrame(draw);});
+});
+</script>
