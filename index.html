@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Maafin aku, sayang</title>
+  <meta name="claude:search" content="Website permintaan maaf interaktif untuk pasangan: kelinci lucu, tombol ya atau tidak, buket mawar, dan surat.">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Literata:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ecebe9;
+      --ink: #3d2a2e;
+      --red: #7d2a3c;
+      --card: rgba(255, 255, 255, .72);
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #22191c;
+        --ink: #f0e4e6;
+        --red: #e59aaa;
+        --card: rgba(40, 28, 32, .78);
+        color-scheme: dark;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='500'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='5' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='7' lighting-color='white'%3E%3CfeDistantLight azimuth='45' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.25'/%3E%3C/svg%3E");
+      color: var(--ink);
+      font-family: Literata, Georgia, serif;
+      text-align: center;
+    }
+
+    main {
+      width: min(100% - 32px, 520px);
+      margin: 0 auto;
+      padding: 32px 0;
+    }
+
+    section {
+      display: none;
+      padding: 28px 24px;
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: 0 18px 55px rgba(61, 42, 46, .12);
+      backdrop-filter: blur(8px);
+    }
+
+    section.on {
+      display: block;
+      animation: in .6s;
+    }
+
+    @keyframes in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      section.on {
+        animation: none;
+      }
+    }
+
+    h1,
+    h2 {
+      color: var(--red);
+      margin: 16px 0 8px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 7vw, 2.6rem);
+    }
+
+    h2 {
+      font: 700 2.3rem "Dancing Script", cursive;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      background: #7d2a3c;
+      color: #fff;
+      font: 700 1.2rem Literata, serif;
+      border-radius: 40px;
+      padding: 14px 26px;
+      margin: 8px;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+
+    button:hover {
+      background: #96364b;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(125, 42, 60, .24);
+    }
+
+    button:focus-visible,
+    #amplop:focus-visible {
+      outline: 3px solid #e59aaa;
+      outline-offset: 4px;
+    }
+
+    svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+    }
+
+    .bulat {
+      width: 68px;
+      height: 68px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 2rem;
+    }
+
+    .sedih {
+      display: none;
+    }
+
+    #a.mohon .sedih {
+      display: block;
+      margin: auto;
+    }
+
+    #a.mohon .senang {
+      display: none;
+    }
+
+    #amplop {
+      cursor: pointer;
+      animation: g 1.4s infinite alternate;
+      transform-box: fill-box;
+    }
+
+    @keyframes g {
+      to {
+        transform: translateY(-6px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #amplop {
+        animation: none;
+      }
+    }
+
+    .senang,
+    .sedih {
+      animation: napas 2s ease-in-out infinite;
+    }
+
+    .senang > ellipse,
+    .senang g ellipse,
+    .sedih g ellipse:nth-child(-n+3) {
+      transform-box: fill-box;
+      transform-origin: 50% 90%;
+    }
+
+    .senang g[stroke] ellipse:nth-child(-n+2) {
+      animation: kuping 2.4s ease-in-out infinite;
+    }
+
+    .senang g[fill="#3d2a2e"] circle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: kedip 3s infinite;
+    }
+
+    .senang path[transform] {
+      animation: pudar 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes napas {
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes kuping {
+      0%, 70%, 100% {
+        rotate: 0deg;
+      }
+      80% {
+        rotate: -9deg;
+      }
+      90% {
+        rotate: 7deg;
+      }
+    }
+
+    @keyframes kedip {
+      0%, 92%, 100% {
+        transform: scaleY(1);
+      }
+      96% {
+        transform: scaleY(.1);
+      }
+    }
+
+    @keyframes pudar {
+      to {
+        opacity: .4;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .senang,
+      .sedih,
+      .senang * {
+        animation: none !important;
+      }
+    }
+
+    #b svg > path[stroke],
+    #b use {
+      transform-origin: 120px 190px;
+      animation: goyang 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes goyang {
+      from {
+        rotate: -4deg;
+      }
+      to {
+        rotate: 4deg;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #b svg > path[stroke],
+      #b use {
+        animation: none;
+      }
+    }
+
+    p {
+      line-height: 1.7;
+    }
+
+    .surat p {
+      font-family: Literata, Georgia, serif;
+      font-size: clamp(1.25rem, 4.2vw, 1.55rem);
+      line-height: 1.65;
+      text-align: justify;
+      word-break: normal;
+      overflow-wrap: normal;
+      hyphens: none;
+    }
+
+    .surat .word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .surat .letter {
+      display: inline-block;
+      opacity: 0;
+      animation: letter-muncul .09s ease-out forwards;
+      animation-delay: var(--delay);
+    }
+
+    @keyframes letter-muncul {
+      from {
+        opacity: 0;
+        transform: translateY(-3px) scale(.92);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .music-control {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 112px;
+      justify-content: center;
+      margin: 0;
+      padding: 12px 18px;
+      font-size: 1rem;
+      box-shadow: 0 8px 24px rgba(61, 42, 46, .25);
+    }
+
+    .music-control:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .surat .letter {
+        animation: none;
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main {
+        width: min(100% - 20px, 520px);
+        padding: 10px 0;
+      }
+
+      section {
+        padding: 24px 16px;
+        border-radius: 22px;
+      }
+
+      button {
+        margin: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+<audio id="lagu" preload="metadata">
+  <source src="202612302232.mp3" type="audio/mpeg">
+</audio>
+<button id="music-button" class="music-control" type="button" aria-label="Putar lagu" onclick="toggleLagu()">
+  <span id="music-icon" aria-hidden="true">▶</span>
+  <span id="music-label">Putar lagu</span>
+</button>
+<main>
+
+<section id="a" class="on">
+<svg class="senang" viewBox="0 0 200 180" aria-label="Kelinci"><path transform="translate(35 100) scale(1.3)" fill="#f4b6c6" d="M0 20C-40-5-20-35 0-15C20-35 40-5 0 20Z"/><path transform="translate(168 95) scale(1.2)" fill="#f4b6c6" d="M0 20C-40-5-20-35 0-15C20-35 40-5 0 20Z"/><path transform="translate(100 40) scale(1.6)" fill="#f4b6c6" d="M0 20C-40-5-20-35 0-15C20-35 40-5 0 20Z"/><g transform="translate(28 45)" fill="#d9b8ee"><circle cy="-9" r="8"/><circle cx="9" cy="-2" r="8"/><circle cx="6" cy="8" r="8"/><circle cx="-6" cy="8" r="8"/><circle cx="-9" cy="-2" r="8"/><circle r="5" fill="#ffe28a"/></g><g transform="translate(100 18)" fill="#f28b98"><circle cy="-9" r="8"/><circle cx="9" cy="-2" r="8"/><circle cx="6" cy="8" r="8"/><circle cx="-6" cy="8" r="8"/><circle cx="-9" cy="-2" r="8"/><circle r="5" fill="#ffe28a"/></g><g transform="translate(174 42)" fill="#9dbcf0"><circle cy="-9" r="8"/><circle cx="9" cy="-2" r="8"/><circle cx="6" cy="8" r="8"/><circle cx="-6" cy="8" r="8"/><circle cx="-9" cy="-2" r="8"/><circle r="5" fill="#ffe28a"/></g><g fill="#fff" stroke="#5b3a42" stroke-width="3"><ellipse cx="72" cy="48" rx="16" ry="42"/><ellipse cx="128" cy="48" rx="16" ry="42"/><ellipse cx="100" cy="118" rx="66" ry="54"/></g><g fill="#3d2a2e"><circle cx="76" cy="110" r="7"/><circle cx="124" cy="110" r="7"/></g><g fill="#f4a9bb"><circle cx="60" cy="130" r="11"/><circle cx="140" cy="130" r="11"/></g><path d="M90 128q5 8 10 0q5 8 10 0" fill="none" stroke="#3d2a2e" stroke-width="3"/></svg>
+<svg class="sedih" viewBox="0 0 220 130" aria-label="Kelinci sedih"><ellipse cx="115" cy="118" rx="95" ry="8" fill="#d9c8e6"/><g fill="#fff" stroke="#5b3a42" stroke-width="3"><ellipse cx="150" cy="85" rx="55" ry="30"/><ellipse cx="35" cy="65" rx="34" ry="12" transform="rotate(30 35 65)"/><ellipse cx="135" cy="55" rx="34" ry="12" transform="rotate(-25 135 55)"/><ellipse cx="85" cy="82" rx="55" ry="36"/><ellipse cx="65" cy="115" rx="16" ry="8"/><ellipse cx="108" cy="115" rx="16" ry="8"/></g><g fill="none" stroke="#3d2a2e" stroke-width="3"><path d="M58 85q8 7 16 0M97 85q8 7 16 0M78 100q7-7 14 0"/></g><g fill="#f4a9bb"><circle cx="52" cy="98" r="7"/><circle cx="119" cy="98" r="7"/></g></svg>
+  <h1 id="j">HAI SAYANGKUUU!</h1>
+  <p id="s">Mau lihat hadiah dari aku?</p>
+  <button class="bulat" aria-label="Nggak" onclick="tanya(1)">✕</button>
+  <button class="bulat" aria-label="Mau" onclick="buka('b')">✓</button>
+  <button class="bulat" id="back" aria-label="Kembali" hidden onclick="tanya(0)">←</button>
+</section>
+
+<section id="b">
+  <h2>Bunga buat kamu</h2>
+  <p>Ketuk suratnya, ada kejutan</p>
+<svg viewBox="0 0 240 300"><path d="M120 190L70 90M120 190V60M120 190L172 92" stroke="#5d7a45" stroke-width="5"/>
+<defs><g id="r" stroke="#f0c4cb" stroke-width="1.6" stroke-linejoin="round">
+<path fill="#6f9455" stroke="none" d="M-12 28Q-55 25-62 55Q-25 62-4 36ZM12 28Q52 30 56 58Q22 60 4 38Z"/>
+<path fill="#7d1f33" d="M-40-6C-52 20-28 42 0 40C30 44 54 20 40-8C46-30 22-42 6-34C-8-46-36-34-32-20Q-46-18-40-6Z"/>
+<path fill="#9b2c43" d="M-36 2C-28 34 20 42 38 8C24 18 8 16 0 10C-12 20-26 16-36 2ZM-32-18C-44 0-30 18-16 20C-28 2-24-14-12-26Q-24-30-32-18ZM30-22C44-6 36 14 20 22C30 4 26-12 12-28Q24-32 30-22Z"/>
+<path fill="#8c2438" d="M-22-12C-26-36 18-42 24-16C28 8 8 18-4 16C-20 14-26 2-22-12Z"/>
+<path fill="none" d="M-16-12C-10-32 16-30 16-12C16 4-6 10-10-4C-12-16 4-22 8-12C10-4 0 0-2-7M-22-4C-16 14 8 18 20 2"/>
+</g></defs>
+<use href="#r" x="120" y="55"/><use href="#r" x="68" y="105"/><use href="#r" x="173" y="107"/>
+<path d="M92 160h56v18c80 30 62 112-28 112S12 208 92 178z" fill="#6b0f1d"/>
+<g fill="#fff" font-size="17" font-weight="700" text-anchor="middle"><text x="112" y="225">MAAFIN AKU</text><text x="112" y="248">AKU SAYANG KAMU SELAMAANYAA</text></g><g id="amplop" role="button" tabindex="0" aria-label="Buka surat" onclick="buka('c')" onkeydown="if(event.key==='Enter')buka('c')"><g transform="rotate(-12 190 265)"><rect x="160" y="245" width="64" height="44" rx="4" fill="#f3d5da" stroke="#a9606e" stroke-width="2"/><path d="M160 247l32 25 32-25" fill="none" stroke="#a9606e" stroke-width="2"/><circle cx="192" cy="272" r="8" fill="#8c2438"/></g></g></svg>
+</section>
+
+<section id="c" class="surat">
+  <h2>Maaf ya, sayangku</h2>
+  <p>Haii sayangg, makasihh ya udahh bukaa gift dari aku, did youu like it sayangg? i hopee you likee it hihi, aku bener bener minta maaf ya sayang, mungkin dedee betee, marah, kesell ke akuu, yangg sudah berlalu dan terjadi nda bisa dihapus pakee kataa maaf sayangg, im so sorry to you to make your heart hurt, dedee, aku sangatt ingin memperbaiki yang bikin respon dede bete, aku cumaa bisa says sowwiee sayanggg, mungkin darii kuu akuu cumaa bisaa bilang mintaa maaf sayangg, im so sorryy sayangg, sayangg jangann bete lagii yaa? bisa kann sayangg? i hoppe soo for your apologies sayangg, i lovee you so much sayangg terimakasih sudahh membukaaa gift dari akuu ya sayangg, honestly inii caraa ku sekarangg mintaa maff, youre so cutee whenn your heart feell hard sayangg, aku tauu mungkinn ini kurangg cukup buatt dedee, tapii kurasaa cumaa ini yang bikinn sayangg maafinn akuu, okayy sayanggg? :(. </p>
+  <p>Dari aku, Ezii, the person who loved you soo, andd will do anything for your atention, and apologizee sayangg :) </p>
+  <button onclick="buka('a')">Ulangi dari awal</button>
+</section>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+function toggleLagu(){const audio=$('lagu');const icon=$('music-icon');const label=$('music-label');if(audio.paused){audio.play().then(()=>{icon.textContent='⏸';label.textContent='Jeda';$('music-button').setAttribute('aria-label','Jeda lagu')}).catch(error=>{console.error('Lagu tidak bisa diputar:',error);label.textContent='Gagal putar';$('music-button').setAttribute('aria-label','Lagu gagal diputar')})}else{audio.pause();icon.textContent='▶';label.textContent='Putar lagu';$('music-button').setAttribute('aria-label','Putar lagu')}}
+$('lagu').addEventListener('ended',()=>{$('music-icon').textContent='▶';$('music-label').textContent='Putar lagi';$('music-button').setAttribute('aria-label','Putar lagu lagi')});
+function tampilHuruf(){const p=document.querySelectorAll('#c.surat p');let mulai=0;p.forEach((el,i)=>{const teks=el.dataset.teks||el.textContent;el.dataset.teks=teks;el.textContent='';el.setAttribute('aria-label',teks);const awal=i===0?0:mulai+120;let urutan=0;teks.split(/(\s+)/).forEach(token=>{if(/^\s+$/.test(token)){el.appendChild(document.createTextNode(token));return}const word=document.createElement('span');word.className='word';word.setAttribute('aria-hidden','true');[...token].forEach(huruf=>{const span=document.createElement('span');span.className='letter';span.textContent=huruf;span.style.setProperty('--delay',`${awal+urutan*6}ms`);word.appendChild(span);urutan++});el.appendChild(word)});mulai=awal+urutan*6})}
+function buka(id){document.querySelectorAll('section').forEach(e=>e.classList.toggle('on',e.id===id));scrollTo(0,0);if(id==='c')tampilHuruf()}
+function tanya(x){$('a').classList.toggle('mohon',!!x);$('j').textContent=x?'YAH, PLEASE?':'HAI SAYANGKU!';$('s').textContent=x?'Aku udah siapin ini buat kamu':'Mau lihat hadiah dari aku?';
+document.querySelectorAll('#a button').forEach(b=>b.hidden=x?b.id!=='back':b.id==='back')}
+</script>
+</body>
+</html>
